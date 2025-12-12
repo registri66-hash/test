@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assistente Fotografo/Videomaker - Venezia e Isole</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            padding-top: 100px; 
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        video {
+            width: 100%;
+            border-radius: 10px;
+            margin-top: 20px;
+            margin-bottom: 20px;
+        }
+        /* STILE CRITICO: Giustificazione del testo per tutte le descrizioni */
+        .descrizione, .servizi-corpo .descrizione, .contatti-corpo .descrizione { 
+            margin-top: 10px;
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            transition: opacity 0.5s ease;
+            padding: 15px;
+            background-color: #f9f9f9;
+            border-radius: 8px;
+            border-left: 4px solid #007bff;
+            /* Giustificazione del testo */
+            text-align: justify;
+            text-justify: inter-word;
+        }
+        .descrizione.murano {
+            border-left-color: #28a745;
+        }
+        .descrizione.venezia {
+            border-left-color: #ff6b6b;
+        }
+        
+        /* Stile specifico per la sezione Servizi */
+        .servizi-corpo, .contatti-corpo {
+            margin-top: 40px;
+            padding: 0;
+            background-color: #ffffff;
+        }
+        .servizi-corpo h2, .contatti-corpo h2 {
+            margin-top: 0;
+            color: #d89f00;
+            font-size: 1.5rem;
+            border-bottom: 2px solid #ffc107;
+            padding-bottom: 5px;
+        }
+        .servizi-corpo p, .contatti-corpo p {
+            /* Garantisce giustificazione anche per i paragrafi interni */
+            text-align: justify;
+            text-justify: inter-word;
+        }
+        
+        /* Stile specifico per i pulsanti di navigazione */
+        #btnServizi, #btnContatti {
+            background-color: #ffc107; /* Giallo/Arancione */
+            color: #333;
+            font-weight: bold;
+            font-size: 1rem;
+            padding: 8px 15px;
+        }
+        #btnServizi:hover, #btnContatti:hover {
+            background-color: #e0a800;
+            transform: translateY(-2px);
+        }
+        
+        button {
+            padding: 5px 10px;
+            font-size: 0.8rem;
+            border: none;
+            border-radius: 4px;
+            background-color: #007bff;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        button:hover {
+            background-color: #0056b3;
+            transform: translateY(-2px);
+        }
+        
+        /* Contenitore dei pulsanti per posizionamento Servizi */
+        .lingue {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-bottom: 10px;
+            justify-content: center; 
+        }
+        .lingue button {
+            margin: 0;
+        }
+        .lingue button.active {
+            background-color: #0056b3;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+        }
+        .lingue button.cinese {
+            background-color: #d32f2f;
+        }
+        .lingue button.cinese:hover {
+            background-color: #b71c1c;
+        }
+        .lingue button.cinese.active {
+            background-color: #b71c1c;
+        }
+        /* Stile per il pulsante Hindi */
+        .lingue button.hindi {
+            background-color: #ff9800; /* Arancione per l'India/Hindi */
+        }
+        .lingue button.hindi:hover {
+            background-color: #f57c00;
+        }
+        .lingue button.hindi.active {
+            background-color: #f57c00;
+        }
+        
+        .titolo-sito {
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #333;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        .sottotitolo {
+            font-size: 0.9rem;
+            color: #666;
+            text-align: center;
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+        .lingue-titolo {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 8px;
+            text-align: center;
+            font-weight: bold;
+        }
+        .lingue-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background-color: #ffffff;
+            /* Rettangolo più basso */
+            padding: 8px 0; 
+            margin-bottom: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .video-titolo {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #333;
+            margin-top: 30px;
+            margin-bottom: 10px;
+            padding-bottom: 5px;
+            border-bottom: 2px solid #007bff;
+        }
+        .cinese-text, .hindi-text {
+            /* Assicura font leggibile per cinese e hindi */
+            font-family: 'Arial Unicode MS', 'Microsoft YaHei', 'Noto Sans Devanagari', sans-serif;
+        }
+        .header-completo {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background-color: #ffffff;
+            padding: 15px 20px;
+            margin: -20px -20px 20px -20px;
+            border-radius: 12px 12px 0 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        /* Stile specifico per l'email nei Contatti */
+        .contatti-email {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #007bff;
+            display: block;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header-completo">
+            <div class="titolo-sito" id="titoloSito"></div>
+            <div class="sottotitolo" id="sottotitolo"></div>
+            
+            <div class="lingue-container">
+                <div class="lingue-titolo" id="testoLingue"></div>
+                <div class="lingue">
+                    <button id="btnItaliano" class="active" onclick="cambiaLingua('italiano')">Italiano</button>
+                    <button id="btnInglese" onclick="cambiaLingua('inglese')">Inglese</button>
+                    <button id="btnFrancese" onclick="cambiaLingua('francese')">Français</button>
+                    <button id="btnSpagnolo" onclick="cambiaLingua('spagnolo')">Español</button>
+                    <button id="btnCinese" class="cinese" onclick="cambiaLingua('cinese')">中文</button>
+                    <button id="btnHindi" class="hindi" onclick="cambiaLingua('hindi')">हिन्दी</button>
+
+                    <button id="btnServizi" onclick="window.location.hash='#servizi'">Servizi</button>
+                    
+                    <button id="btnContatti" onclick="window.location.hash='#contatti'">Contatti</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="video-titolo" id="titoloErasmo"></div>
+        <video id="videoPlayer1" controls autoplay muted loop>
+            <source src="test-esportazione.mp4" type="video/mp4">
+            Il tuo browser non supporta il tag video.
+        </video>
+        <div class="descrizione" id="descrizioneErasmo"></div>
+
+        <div class="separatore"></div>
+
+        <div class="video-titolo murano" id="titoloMurano"></div>
+        <video id="videoPlayer2" controls autoplay muted loop>
+            <source src="video2.mp4" type="video/mp4">
+            Il tuo browser non supporta il tag video.
+        </video>
+        <div class="descrizione murano" id="descrizioneMurano"></div>
+
+        <div class="separatore"></div>
+
+        <div class="video-titolo venezia" id="titoloVenezia"></div>
+        <video id="videoPlayer3" controls autoplay muted loop>
+            <source src="video3.mp4" type="video/mp4">
+            Il tuo browser non supporta il tag video.
+        </video>
+        <div class="descrizione venezia" id="descrizioneVenezia"></div>
+        
+        <div class="separatore"></div>
+        
+        <div id="servizi" class="servizi-corpo">
+            <h2 id="titoloServizi"></h2>
+            <div id="testoServizi" class="descrizione"></div>
+        </div>
+        <div id="contatti" class="contatti-corpo">
+            <h2 id="titoloContatti"></h2>
+            <div id="testoContatti" class="descrizione"></div>
+        </div>
+        </div>
+
+    <script>
+        // Variabile per tracciare la lingua corrente
+        let linguaCorrente = 'italiano';
+
+        // --- DIZIONARI DI TRADUZIONE ---
+
+        const titoliSito = {
+            italiano: "Assistente Fotografo",
+            inglese: "Photography Assistant",
+            francese: "Assistant Photographe",
+            spagnolo: "Asistente Fotográfico",
+            cinese: "摄影助手",
+            hindi: "फोटोग्राफी सहायक"
+        };
+        
+        // SOTTOTITOLO AGGIORNATO
+        const sottotitoli = {
+            italiano: "Assistente fotografo videomaker, Venezia e Isole. Esplora i canali, i rii, le Isole della laguna (Murano, Burano, Torcello, San Francesco del deserto, isola degli Armeni, isola di San Giorgio, Pellestrina) e la Laguna Nord (Barene, le Velme e Ghebi), con supporto di barca, imbarcazione, gondola, drone, elicottero.",
+            inglese: "Photographer/Videomaker Assistant, Venice and Islands. Explore canals, *rii* (minor canals), Lagoon Islands (Murano, Burano, Torcello, San Francesco del deserto, Armenian Island, San Giorgio Island, Pellestrina) and the North Lagoon (*Barene*, *Velme* and *Ghebi*), with boat, vessel, gondola, drone, and helicopter support.",
+            francese: "Assistant Photographe/Vidéaste, Venise et Îles. Explorez les canaux, les *rii* (petits canaux), les Îles de la lagune (Murano, Burano, Torcello, San Francesco du désert, Île des Arméniens, Île de San Giorgio, Pellestrina) et la Lagune Nord (*Barene*, *Velme* et *Ghebi*), avec support de bateau, embarcation, gondole, drone, hélicoptère.",
+            spagnolo: "Asistente de Fotógrafo/Videógrafo, Venecia e Islas. Explora canales, *rii* (canales menores), Islas de la laguna (Murano, Burano, Torcello, San Francesco del deserto, isla de los Armenios, isla de San Giorgio, Pellestrina) y la Laguna Norte (*Barene*, *Velme* y *Ghebi*), con soporte de barco, embarcación, góndola, dron, helicóptero.",
+            cinese: "摄影师/摄像师助理，威尼斯及岛屿。探索运河、*rii*（小运河）、泻湖岛屿（穆拉诺、布拉诺、托尔切洛、沙漠中的圣弗朗西斯科、亚美尼亚岛、圣乔治岛、佩莱斯特里纳）以及北部泻湖（*Barene*、*Velme* 和 *Ghebi*），提供船只、驳船、贡多拉、无人机、直升机支持。",
+            hindi: "फोटोग्राफर/वीडियोग्राफर सहायक, वेनिस और द्वीप समूह। नाव, जलयान, गोंडोला, ड्रोन और हेलीकॉप्टर के समर्थन से नहरों, *री* (छोटी नहरों), लैगून द्वीपों (मुरानो, बुरानो, टॉरसेलो, सैन फ्रांसेस्को डेल डेजर्टो, आर्मेनियाई द्वीप, सैन जियोर्जियो द्वीप, पेलेस्ट्रिना) और उत्तरी लैगून (*बरेने*, *वेलमे* और *घेबी*) का अन्वेषण करें।"
+        };
+        
+        const testiLingue = {
+            italiano: "Seleziona lingua:",
+            inglese: "Select language:",
+            francese: "Sélectionnez la langue:",
+            spagnolo: "Selecciona idioma:",
+            cinese: "选择语言:",
+            hindi: "भाषा चुने:"
+        };
+        const testiMenu = {
+            italiano: { servizi: "Servizi", contatti: "Contatti" }, // AGGIUNTO CONTATTI
+            inglese: { servizi: "Services", contatti: "Contact" },   // AGGIUNTO CONTACT
+            francese: { servizi: "Services", contatti: "Contact" },  // AGGIUNTO CONTACT
+            spagnolo: { servizi: "Servicios", contatti: "Contacto" }, // AGGIUNTO CONTACTO
+            cinese: { servizi: "服务", contatti: "联系" },              // AGGIUNTO 
+            hindi: { servizi: "सेवाएं", contatti: "संपर्क करें" }         // AGGIUNTO
+        };
+
+        // --- TITOLI VIDEO (Invariati) ---
+        const titoliErasmo = {
+            italiano: "🌿 Sant'Erasmo – L'Orto di Venezia",
+            inglese: "🌿 Sant'Erasmo – The Garden of Venice",
+            francese: "🌿 Sant'Erasme – Le Jardin de Venise",
+            spagnolo: "🌿 Sant'Erasmo – El Huerto de Venecia",
+            cinese: "🌿 圣埃拉斯莫岛 – 威尼斯的菜园",
+            hindi: "🌿 सैंट'एरास्मो – वेनिस का बगीचा"
+        };
+        const titoliMurano = {
+            italiano: "🔮 Murano – L'Isola del Vetro",
+            inglese: "🔮 Murano – The Island of Glass",
+            francese: "🔮 Murano – L'Île du Verre",
+            spagnolo: "🔮 Murano – La Isla del Vidrio",
+            cinese: "🔮 穆拉诺岛 – 玻璃之岛",
+            hindi: "🔮 मुरानो – कांच का द्वीप"
+        };
+        const titoliVenezia = {
+            italiano: "🌊 Venezia – La Città sull'Acqua",
+            inglese: "🌊 Venice – The City on Water",
+            francese: "🌊 Venise – La Ville sur l'Eau",
+            spagnolo: "🌊 Venecia – La Ciudad sobre el Agua",
+            cinese: "🌊 威尼斯 – 水上之城",
+            hindi: "🌊 वेनिस – पानी पर शहर"
+        };
+        
+        // --- TESTI DESCRITTIVI VIDEO (Invariati) ---
+        const testiErasmo = {
+            italiano: `Sant'Erasmo – l'orto di Venezia<br><br>
+Conosciuta fin dal Medioevo come l'orto della città, Sant'Erasmo è l'isola più estesa della laguna e da secoli produce frutta, verdura e il celebre carciofo violetto. Tra campi coltivati e orizzonti limpidi, offre paesaggi rurali e autentici, ideali per chi vuole scoprire la Venezia più silenziosa e legata alla terra.`,
+            inglese: `Sant'Erasmo – the garden of Venice<br><br>
+Known since the Middle Ages as the city's garden, Sant'Erasmo is the largest island in the lagoon and has been producing fruit, vegetables and the famous violet artichoke for centuries. Between cultivated fields and clear horizons, it offers rural and authentic landscapes, ideal for those who want to discover the quieter side of Venice connected to the land.`,
+            francese: `Sant'Erasme – le jardin de Venise<br><br>
+Connu depuis le Moyen Âge comme le jardin de la ville, Sant'Erasme est la plus grande île de la lagune et produit depuis des siècles des fruits, des légumes et le célèbre artichaut violet. Entre champs cultivés et horizons dégagés, il offre des paysages ruraux et authentiques, idéaux pour ceux qui veulent découvrir la Venise la plus tranquille et proche de la terre.`,
+            spagnolo: `Sant'Erasmo – el huerto de Venecia<br><br>
+Conocida desde la Edad Media como el huerto de la ciudad, Sant'Erasmo es la isla más grande de la laguna y desde hace siglos produce frutas, verduras y el famoso cardo violeta. Entre campos cultivados y horizontes despejados, ofrece paisajes rurales y auténticos, ideales para quienes quieren descubrir la Venezia más silenciosa y ligada a la tierra.`,
+            cinese: `圣埃拉斯莫岛 – 威尼斯的菜园<br><br>
+自中世纪以来被称为城市的菜园，圣埃拉斯莫岛是泻湖中最大的岛屿，几个世纪以来一直生产水果、蔬菜和著名的紫色洋蓟。在耕种的田野和清澈的地平线之间，它提供了乡村和真实的景观，非常适合那些想要发现与土地相连的更安静的威尼斯的人。`,
+            hindi: `सैंट'एरास्मो – वेनिस का बगीचा<br><br>
+मध्य युग से ही शहर के बगीचे के रूप में जाना जाने वाला, सैंट'एरास्मो लैगून का सबसे बड़ा द्वीप है और सदियों से फल, सब्जियां और प्रसिद्ध बैंगनी आटिचोक का उत्पादन कर रहा है। खेती वाले खेतों और साफ क्षितिजों के बीच, यह ग्रामीण और प्रामाणिक परिदृश्य प्रदान करता है, जो उन लोगों के लिए आदर्श है जो वेनिस के शांत और ज़मीन से जुड़े पहलू की खोज करना चाहते हैं।`
+        };
+        const testiMurano = {
+            italiano: `Murano – l'isola del vetro<br><br>
+Celebre fin dal XIII secolo per la lavorazione del vetro, Murano ha trasformato la luce in arte, dando forma a trasparenze e colori che da secoli affascinano il mondo. Le fornaci, i canali e le botteghe raccontano la maestria dei vetrai veneziani, offrendo prospettive uniche per chi desidera immortalare la Venezia artigiana attraverso la materia e la luce.`,
+            inglese: `Murano – the island of glass<br><br>
+Famous since the 13th century for glassmaking, Murano has transformed light into art, shaping transparencies and colors that have fascinated the world for centuries. The furnaces, canals and workshops tell the mastery of Venetian glassmakers, offering unique perspectives for those who wish to immortalize artisan Venice through material and light.`,
+            francese: `Murano – l'île du verre<br><br>
+Célèbre depuis le XIIIe siècle pour le travail du verre, Murano a transformé la lumière en art, donnant forme à des transparences et des couleurs qui fascinent le monde depuis des siècles. Les fours, les canaux et les boutiques racontent la maîtrise des verriers vénitiens, offrant des perspectives uniques à ceux qui souhaitent immortaliser la Venise artisanale à travers la matière et la lumière.`,
+            spagnolo: `Murano – la isla del vidrio<br><br>
+Famosa desde el siglo XIII por la fabricación de vidrio, Murano ha transformado la luz en arte, dando forma a transparencias y colores que fascinan al mundo desde hace siglos. Los hornos, los canales y los talleres cuentan la maestría de los vidrieros venecianos, ofreciendo perspectivas únicas para quienes desean inmortalizar la Venecia artesanal a través de la materia y la luce.`,
+            cinese: `穆拉诺岛 – 玻璃之岛<br><br>
+自13世纪以来以玻璃制作而闻名，穆拉诺岛将光转化为艺术，塑造了几个世纪以来一直吸引世界的透明度和色彩。熔炉、运河和作坊讲述了威尼斯玻璃工匠的技艺，为那些希望通过材料和光线来永恒记录威尼斯手工艺的人提供了独特的视角。`,
+            hindi: `मुरानो – कांच का द्वीप<br><br>
+13वीं शताब्दी से कांच बनाने के लिए प्रसिद्ध, मुरानो ने प्रकाश को कला में बदल दिया है, जो सदियों से दुनिया को मोहित करने वाली पारदर्शिता और रंगों को आकार देता है। भट्ठी, नहरें और कार्यशालाएं वेनिस के कांच निर्माताओं की महारत को दर्शाती हैं, जो उन लोगों के लिए अद्वितीय दृष्टिकोण प्रदान करती हैं जो सामग्री और प्रकाश के माध्यम से कारीगर वेनिस को अमर बनाना चाहते हैं।`
+        };
+        const testiVenezia = {
+            italiano: `Venezia – la città sull'acqua<br><br>
+Nata dall'incontro tra terra e mare, Venezia è un intreccio di canali, calli, campielli e ponti che raccontano oltre mille anni di storia. Ogni prospettiva, ogni riflesso e ogni frammento di luce trasformano la città in un set naturale, dove l'acqua diventa parte della composizione. Per chi fotografa o filma, Venezia è un laboratorio visivo inesauribile: un luogo dove arte, architettura e vita quotidiana si fondono in un continuo equilibrio di bellezza.`,
+            inglese: `Venice – the city on water<br><br>
+Born from the meeting of land and sea, Venice is a maze of canals, alleys, squares and bridges that tell over a thousand years of history. Every perspective, every reflection and every fragment of light transforms the city into a natural set, where water becomes part of the composition. For those who photograph or film, Venice is an inexhaustible visual laboratory: a place where art, architecture and daily life merge in a continuous balance of beauty.`,
+            francese: `Venise – la ville sur l'eau<br><br>
+Née de la rencontre entre terre et mer, Venise est un entrelacement de canaux, ruelles, places et ponts qui racontent plus de mille ans d'histoire. Chaque perspective, chaque reflet et chaque fragment de lumière transforme la ville en un décor naturel, où l'eau devient partie intégrante de la composition. Pour ceux qui photographient ou filment, Venise est un laboratoire visuel inépuisable : un lieu où l'art, l'architecture et la vie quotidienne se fondent dans un équilibre continu de beauté.`,
+            spagnolo: `Venecia – la ciudad sobre el agua<br><br>
+Nacida del encuentro entre tierra y mar, Venecia es un entrelazamiento de canales, callejones, plazas y puentes que narran más de mil años de historia. Cada perspectiva, cada reflejo y cada fragmento de luz transforman la ciudad en un set natural, donde el agua se convierte en parte de la composición. Para quienes fotografían o filman, Venecia es un laboratorio visual inagotable: un lugar donde el arte, la arquitectura y la vida cotidiana se fusionan en un continuo equilibrio de belleza.`,
+            cinese: `威尼斯 – 水上之城<br><br>
+诞生于陆地与海洋的相遇，威尼斯是运河、小巷、广场和桥梁的交织，讲述着千年以上的历史。每一个视角、每一个倒影和每一片光线都将这座城市变成一个自然的布景，在那里水成为构图的一部分。对于摄影或拍摄的人来说，威尼斯是取之不尽的视觉实验室：一个艺术、建筑和日常生活融合在持续美丽平衡中的地方。`,
+            hindi: `वेनिस – पानी पर शहर<br><br>
+भूमि और समुद्र के मिलन से जन्मा, वेनिस नहरों, गलियों, चौराहों और पुलों का एक जाल है जो एक हजार से अधिक वर्षों के इतिहास को बताता है। हर परिप्रेक्ष्य, हर प्रतिबिंब और प्रकाश का हर टुकड़ा शहर को एक प्राकृतिक सेट में बदल देता है, जहाँ पानी रचना का हिस्सा बन जाता है। जो लोग तस्वीरें खींचते हैं या फिल्म बनाते हैं, उनके लिए वेनिस एक अटूट दृश्य प्रयोगशाला है: एक ऐसी जगह जहाँ कला, वास्तुकला और दैनिक जीवन सुंदरता के निरंतर संतुलन में विलीन हो जाते हैं।`
+        };
+
+        // --- TESTI SEZIONE SERVIZI (Invariati) ---
+        const testiServizi = {
+            italiano: {
+                titolo: "Servizi:",
+                corpo: `Realizza il tuo progetto fotografico o video professionale a Venezia.
+                <p><strong>Sei un fotografo o un videomaker?</strong></p>
+                <p>Hai un progetto fotografico o un video da realizzare a Venezia? Hai la necessità di muoverti liberamente tra i canali, i rii, le Isole e la laguna di Venezia? Contattami e pianificheremo insieme il tuo progetto.</p>
+                <p>Assistenza e supporto a fotografi e videomaker (professionisti o semiprofessionisti) che hanno la necessità di esplorare, scoprire e catturare anche attraverso l'uso di imbarcazioni, droni, elicottero, Gondole...), i luoghi più remoti di Venezia; i canali ed i rii, le Isole della laguna Murano, Burano, Torcello, San Francesco del deserto, l’isola degli Armeni, l’isola di San Giorgio, Pellestrina e quelle più sconosciute…, la Laguna Nord con le sue (Barene, Velme e Ghebi…).</p>`
+            },
+            inglese: {
+                titolo: "Services:",
+                corpo: `Realize your professional photography or video project in Venice.
+                <p><strong>Are you a photographer or videomaker?</strong></p>
+                <p>Do you have a photography or video project to realize in Venice? Do you need to move freely between the canals, *rii* (minor canals), Islands, and the Venice lagoon? Contact me and we will plan your project together.</p>
+                <p>Assistance and support for photographers and videomakers (professional or semi-professional) who need to explore, discover, and capture—including through the use of boats, drones, helicopters, Gondolas...)—the most remote places of Venice; the canals and *rii*, the lagoon Islands of Murano, Burano, Torcello, San Francesco del deserto, the Armenian Island, the Island of San Giorgio, Pellestrina, and the more unknown ones..., the Northern Lagoon with its (*Barene* (salt marshes), *Velme* (sandy shoals), and *Ghebi* (tidal channels)...).</p>`
+            },
+            francese: {
+                titolo: "Services:",
+                corpo: `Réalisez votre projet photo ou vidéo professionnel à Venise.
+                <p><strong>Êtes-vous un photographe ou un vidéaste ?</strong></p>
+                <p>Avez-vous un projet photo ou vidéo à réaliser à Venise ? Avez-vous besoin de vous déplacer librement entre les canaux, les *rii* (petits canaux), les Îles et la lagune de Venise ? Contactez-moi et nous planifierons votre projet ensemble.</p>
+                <p>Assistance et support aux photographes et vidéastes (professionnels ou semi-professionnels) qui ont besoin d'explorer, découvrir et capturer—y compris par l'utilisation de bateaux, drones, hélicoptères, Gondoles...)—les lieux les plus reculés de Venise ; les canaux et les *rii*, les Îles de la lagune Murano, Burano, Torcello, San Francesco del deserto, l'île des Arméniens, l'île de San Giorgio, Pellestrina et les moins connues…, la Lagune Nord avec ses (*Barene* (vasières), *Velme* (bancs de sable), et *Ghebi* (chenaux de marée)...).</p>`
+            },
+            spagnolo: {
+                titolo: "Servicios:",
+                corpo: `Realiza tu proyecto fotográfico o de video profesional en Venecia.
+                <p><strong>¿Eres fotógrafo o videógrafo?</strong></p>
+                <p>¿Tienes un proyecto fotográfico o de video para realizar en Venecia? ¿Necesitas moverte libremente entre los canales, los *rii* (canales menores), las Islas y la laguna de Venecia? Contáctame y planificaremos tu proyecto juntos.</p>
+                <p>Asistencia y apoyo a fotógrafos y videógrafos (profesionales o semiprofesionales) que necesitan explorar, descubrir y capturar—también mediante el uso de embarcaciones, drones, helicópteros, Góndolas...)—los lugares más remotos de Venecia; los canales y los *rii*, las Islas de la laguna Murano, Burano, Torcello, San Francesco del deserto, la isla de los Armenios, la isla de San Giorgio, Pellestrina y las más desconocidas…, la Laguna Norte con sus (*Barene* (marismas saladas), *Velme* (bancos de arena) y *Ghebi* (canales de marea)...).</p>`
+            },
+            cinese: {
+                titolo: "服务:",
+                corpo: `在威尼斯实现您的专业摄影或视频项目。
+                <p class="cinese-text"><strong>您是摄影师还是视频制作人?</strong></p>
+                <p class="cinese-text">您有一个要在威尼斯实现的摄影或视频项目吗？您需要自由穿梭于威尼斯的运河、*rii*（小运河）、岛屿和泻湖之间吗？请联系我，我们将一起规划您的项目。</p>
+                <p class="cinese-text">为需要探索、发现和捕捉（包括使用船只、无人机、直升机、贡多拉...）威尼斯最偏远地区（运河和 *rii*、穆拉诺岛、布拉诺岛、托尔切洛岛、沙漠中的圣弗朗西斯科岛、亚美尼亚岛、圣乔治岛、佩莱斯特里纳岛和那些更不为人知的岛屿...，以及北部泻湖的 (*Barene* (盐沼), *Velme* (沙洲), 和 *Ghebi* (潮汐通道)...)）的摄影师和视频制作人（专业或半专业）提供协助和支持。</p>`
+            },
+            hindi: {
+                titolo: "सेवाएं:",
+                corpo: `वेनिस में अपनी पेशेवर फोटोग्राफी या वीडियो परियोजना को साकार करें।
+                <p class="hindi-text"><strong>क्या आप एक फोटोग्राफर या वीडियोग्राफर हैं?</strong></p>
+                <p class="hindi-text">क्या आपके पास वेनिस में साकार करने के लिए कोई फोटोग्राफी या वीडियो परियोजना है? क्या आपको नहरों, *री* (छोटी नहरों), द्वीपों और वेनिस लैगून के बीच स्वतंत्र रूप से घूमने की आवश्यकता है? मुझसे संपर्क करें और हम मिलकर आपकी परियोजना की योजना बनाएंगे।</p>
+                <p class="hindi-text">फोटोग्राफरों और वीडियोग्राफरों (पेशेवर या अर्ध-पेशेवर) के लिए सहायता और समर्थन, जिन्हें वेनिस के सबसे दूरस्थ स्थानों; नहरों और *री*, लैगून द्वीपों मुरानो, बुरानो, टॉरसेलो, सैन फ्रांसेस्को डेल डेजर्टो, आर्मेनियाई द्वीप, सैन जियोर्जियो द्वीप, पेलेस्ट्रिना और अधिक अज्ञात... को नावों, ड्रोन, हेलीकॉप्टर, गोंडोला...) के उपयोग सहित अन्वेषण, खोज और कैप्चर करने की आवश्यकता है, साथ ही उत्तरी लैगून (*बरेने*, *वेलमे* और *घेबी*...) की भी खोज करनी है।</p>`
+            }
+        };
+
+        // --- NUOVI TESTI SEZIONE CONTATTI ---
+        const testiContatti = {
+            italiano: {
+                titolo: "Contatti:",
+                corpo: `Per qualsiasi domanda, richiesta di preventivo o per pianificare un servizio fotografico/video a Venezia e nelle Isole della Laguna, non esitate a contattarmi. Rispondo in breve tempo a tutte le richieste.
+                <p class="contatti-email">Email: <a href="mailto:veneziareflex@gmail.com">veneziareflex@gmail.com</a></p>
+                <p>Vi prego di includere tutti i dettagli del progetto (date, tipologia di servizio, necessità di attrezzature speciali come barca o drone) per ricevere una risposta accurata.</p>`
+            },
+            inglese: {
+                titolo: "Contact:",
+                corpo: `For any question, quote request, or to plan a photo/video service in Venice and the Lagoon Islands, please do not hesitate to contact me. I respond quickly to all inquiries.
+                <p class="contatti-email">Email: <a href="mailto:veneziareflex@gmail.com">veneziareflex@gmail.com</a></p>
+                <p>Please include all project details (dates, type of service, need for special equipment such as boat or drone) to receive an accurate response.</p>`
+            },
+            francese: {
+                titolo: "Contact:",
+                corpo: `Pour toute question, demande de devis ou pour planifier un service photo/vidéo à Venise et dans les îles de la lagune, n'hésitez pas à me contacter. Je réponds rapidement à toutes les demandes.
+                <p class="contatti-email">E-mail: <a href="mailto:veneziareflex@gmail.com">veneziareflex@gmail.com</a></p>
+                <p>Veuillez inclure tous les détails du projet (dates, type de service, besoin d'équipement spécial comme un bateau ou un drone) pour recevoir une réponse précise.</p>`
+            },
+            spagnolo: {
+                titolo: "Contacto:",
+                corpo: `Para cualquier pregunta, solicitud de presupuesto o para planificar un servicio de foto/video en Venecia y las Islas de la Laguna, no dude en contactarme. Respondo rápidamente a todas las consultas.
+                <p class="contatti-email">Email: <a href="mailto:veneziareflex@gmail.com">veneziareflex@gmail.com</a></p>
+                <p>Por favor, incluya todos los detalles del proyecto (fechas, tipo de servicio, necesidad de equipo especial como barco o dron) para recibir una respuesta precisa.</p>`
+            },
+            cinese: {
+                titolo: "联系:",
+                corpo: `对于任何问题、报价请求，或计划在威尼斯及泻湖岛屿进行摄影/视频服务，请随时与我联系。我会快速回复所有咨询。
+                <p class="contatti-email cinese-text">电子邮件: <a href="mailto:veneziareflex@gmail.com">veneziareflex@gmail.com</a></p>
+                <p class="cinese-text">请包含所有项目详细信息（日期、服务类型、是否需要特殊设备如船只或无人机），以便收到准确的回复。</p>`
+            },
+            hindi: {
+                titolo: "संपर्क करें:",
+                corpo: `वेनिस और लैगून द्वीपों में किसी भी प्रश्न, उद्धरण अनुरोध, या फोटो/वीडियो सेवा की योजना बनाने के लिए, कृपया मुझसे संपर्क करने में संकोच न करें। मैं सभी पूछताछों का शीघ्रता से जवाब देता हूँ।
+                <p class="contatti-email hindi-text">ईमेल: <a href="mailto:veneziareflex@gmail.com">veneziareflex@gmail.com</a></p>
+                <p class="hindi-text">सटीक उत्तर प्राप्त करने के लिए कृपया सभी परियोजना विवरण (दिनांक, सेवा का प्रकार, नाव या ड्रोन जैसे विशेष उपकरण की आवश्यकता) शामिल करें।</p>`
+            }
+        };
+
+
+        // --- FUNZIONE PRINCIPALE CAMBIA LINGUA ---
+        function cambiaLingua(lingua) {
+            linguaCorrente = lingua;
+            
+            const isCinese = lingua === 'cinese';
+            const isHindi = lingua === 'hindi';
+            
+            // 1. Aggiorna titoli fissi (Header e Menu)
+            document.getElementById('titoloSito').textContent = titoliSito[lingua];
+            document.getElementById('sottotitolo').textContent = sottotitoli[lingua];
+            document.getElementById('testoLingue').textContent = testiLingue[lingua];
+            document.getElementById('btnServizi').textContent = testiMenu[lingua].servizi; 
+            document.getElementById('btnContatti').textContent = testiMenu[lingua].contatti; // AGGIORNAMENTO
+
+            // 2. Aggiorna sezioni Video (con transizione) (Invariato)
+            const videoSections = [
+                { id: 'descrizioneErasmo', texts: testiErasmo, titleId: 'titoloErasmo', titles: titoliErasmo, delay: 200 },
+                { id: 'descrizioneMurano', texts: testiMurano, titleId: 'titoloMurano', titles: titoliMurano, delay: 300 },
+                { id: 'descrizioneVenezia', texts: testiVenezia, titleId: 'titoloVenezia', titles: titoliVenezia, delay: 400 }
+            ];
+
+            videoSections.forEach(section => {
+                const descElement = document.getElementById(section.id);
+                descElement.style.opacity = 0;
+                setTimeout(() => {
+                    descElement.innerHTML = section.texts[lingua];
+                    descElement.style.opacity = 1;
+                }, section.delay);
+                document.getElementById(section.titleId).innerHTML = section.titles[lingua];
+            });
+
+            // 3. Aggiorna sezione Servizi
+            const serviziElement = document.getElementById('testoServizi');
+            serviziElement.style.opacity = 0;
+            setTimeout(() => {
+                document.getElementById('titoloServizi').textContent = testiServizi[lingua].titolo;
+                serviziElement.innerHTML = testiServizi[lingua].corpo;
+                serviziElement.style.opacity = 1;
+                
+                document.querySelectorAll('#testoServizi p, #testoServizi strong').forEach(el => {
+                    el.classList.remove('cinese-text', 'hindi-text');
+                    if (isCinese) {
+                        el.classList.add('cinese-text');
+                    } else if (isHindi) {
+                        el.classList.add('hindi-text');
+                    }
+                });
+            }, 500);
+            
+            // 4. Aggiorna sezione Contatti (NUOVA SEZIONE)
+            const contattiElement = document.getElementById('testoContatti');
+            contattiElement.style.opacity = 0;
+            setTimeout(() => {
+                document.getElementById('titoloContatti').textContent = testiContatti[lingua].titolo;
+                contattiElement.innerHTML = testiContatti[lingua].corpo;
+                contattiElement.style.opacity = 1;
+
+                document.querySelectorAll('#testoContatti p, #testoContatti a').forEach(el => {
+                    el.classList.remove('cinese-text', 'hindi-text');
+                    if (isCinese) {
+                        el.classList.add('cinese-text');
+                    } else if (isHindi) {
+                        el.classList.add('hindi-text');
+                    }
+                });
+            }, 600);
+
+
+            // 5. Aggiorna stato attivo dei bottoni lingua
+            document.querySelectorAll('.lingue button').forEach(btn => {
+                // Rimuove l'active da tutti i pulsanti eccetto i pulsanti di navigazione speciali
+                if (btn.id !== 'btnServizi' && btn.id !== 'btnContatti') {
+                    btn.classList.remove('active');
+                }
+            });
+            const btnID = 'btn' + lingua.charAt(0).toUpperCase() + lingua.slice(1);
+            const activeLangButton = document.getElementById(btnID);
+            if (activeLangButton) {
+                activeLangButton.classList.add('active');
+            }
+        }
+
+        // Funzione di Inizializzazione
+        document.addEventListener('DOMContentLoaded', function() {
+            // Carica i testi di default (italiano)
+            cambiaLingua(linguaCorrente);
+
+            // Gestisce la riproduzione in loop per tutti i video
+            const videoPlayers = ['videoPlayer1', 'videoPlayer2', 'videoPlayer3'];
+            videoPlayers.forEach(id => {
+                const video = document.getElementById(id);
+                if (video) {
+                    video.addEventListener('ended', function() {
+                        video.currentTime = 0;
+                        video.play();
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
